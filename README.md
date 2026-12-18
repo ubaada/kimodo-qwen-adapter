@@ -24,17 +24,9 @@ Drop-in replacement for NVIDIA Kimodo's heavy 8B Llama-3 text encoder, powered b
 
 ## Quantization Grid (32 Complex Multi-Phase Prompts, 5 s)
 
-Baseline **Llama-3-8B + Kimodo fp32**: `17.20 GB` VRAM · `0.7993` TMR Sim · `75.0%` R@1.  
+[![4×4 Quantization Grid](./assets/quant_grid.svg)](https://huggingface.co/spaces/ubaada/kimodo-qwen-demo)
+
 👉 **[Compare all 16 precision combos live in 3D on Hugging Face Spaces →](https://huggingface.co/spaces/ubaada/kimodo-qwen-demo)**
-
-| Qwen \ Kimodo | Kimodo `bf16`<br>`0.60 GB · 15.3s` | Kimodo `fp16`<br>`0.60 GB · 15.5s` | Kimodo `q8` (INT8)<br>`0.37 GB · 18.2s` | Kimodo `q4` (NF4)<br>`0.21 GB · 17.2s` |
-| :--- | :---: | :---: | :---: | :---: |
-| **Qwen `bf16`**<br>`1.26 GB` | **0.7899** ⭐ *Fast + Top R@1*<br>R@1 78.1% · 1.86 GB | 0.7885<br>R@1 81.2% · 1.86 GB | 0.7306<br>R@1 46.9% · 1.63 GB | 0.7694<br>R@1 68.8% · 1.47 GB |
-| **Qwen `fp16`**<br>`1.26 GB` | 0.7904<br>R@1 75.0% · 1.86 GB | 0.7881<br>R@1 75.0% · 1.86 GB | 0.7290<br>R@1 43.8% · 1.63 GB | 0.7704<br>R@1 71.9% · 1.47 GB |
-| **Qwen `q8`**<br>`0.89 GB` | **0.7904** ⭐ *Best Sweet Spot*<br>R@1 75.0% · 1.49 GB | 0.7885<br>R@1 75.0% · 1.49 GB | 0.7293<br>R@1 46.9% · 1.26 GB | **0.7684** ⭐ *1.1 GB Balanced*<br>R@1 68.8% · 1.10 GB |
-| **Qwen `q4`**<br>`0.65 GB` | 0.7583<br>R@1 65.6% · 1.25 GB | 0.7587<br>R@1 68.8% · 1.25 GB | 0.7057<br>R@1 50.0% · 1.02 GB | **0.7501** ⭐ *0.85 GB Min VRAM*<br>R@1 65.6% · 0.85 GB |
-
-> **Notes:** Running Kimodo in `bf16` is **2.5× faster** and half the VRAM of `fp32`. Avoid `bitsandbytes` `q8` (`LLM.int8()`) on Kimodo — per-step activation quantization compounds across 50 diffusion steps, whereas weight-only `q4` (NF4 + `bf16` compute) holds up cleanly down to **0.85 GB total VRAM** (~20× smaller than baseline).
 
 ## Quickstart
 
@@ -55,7 +47,8 @@ motion = model(
 )
 ```
 
-## Reproducing Training
+<details>
+<summary><strong>Reproducing Training & Quantization Notes</strong></summary>
 
 ```bash
 # 1. Build 288k prompt corpus & extract Kimodo's frozen embed_text projections
@@ -71,9 +64,10 @@ python train/train.py --data-dir data --out-dir publish/hf
 python train/evaluate.py --adapter-dir publish/hf --data-dir data --kimodo-repo /path/to/kimodo
 ```
 
-## Interactive 3D Side-by-Side Viewer
+- **Quantization notes:** Running Kimodo in `bf16` is **2.5× faster** and half the VRAM of `fp32`. Avoid `bitsandbytes` `q8` (`LLM.int8()`) on Kimodo — per-step activation quantization compounds across 50 diffusion steps, whereas weight-only `q4` (NF4 + `bf16` compute) holds up cleanly down to **0.85 GB total VRAM** (~20× smaller than baseline).
+- **Local 3D viewer:** Open [`docs/index.html`](./docs/index.html) to view the original 5-prompt SOMA comparison offline.
 
-Open [`docs/index.html`](./docs/index.html) (or enable GitHub Pages on `docs/`) to compare Llama-3-8B vs. Qwen3-0.6B side-by-side on Kimodo's rigged SOMA mesh.
+</details>
 
 ## License
 
