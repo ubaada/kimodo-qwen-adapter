@@ -98,6 +98,32 @@ motion = model(
 </details>
 
 <details>
+<summary><strong>Animate Any Rigged <code>.glb</code> (CLI)</strong></summary>
+
+`kimodo_glb.py` generates reusable master SOMA77 `.npz` clips and retargets/bakes them into any rigged humanoid `.glb` (Mixamo, ReadyPlayerMe, VRM, Unreal, SOMA77, or unnamed skeletons via automatic 3D topology detection):
+
+```bash
+pip install pygltflib
+
+# 1. Generate reusable master clip(s) once on GPU
+python kimodo_glb.py generate \
+  --prompt "A person walks forward confidently." --out clips/walk.npz \
+  --quant q4 --frames 150
+
+# 2. Bake into any rigged .glb on CPU (<1s, keeps all meshes/materials/extra bones intact)
+python kimodo_glb.py bake \
+  --glb character.glb --clip clips/walk.npz --out character_walk.glb
+# Optional: --anims-only (tiny ~50 KB animation-only .glb) or --bone-map map.json
+
+# Or one-shot generate + bake:
+python kimodo_glb.py animate \
+  --glb character.glb --prompt "A martial artist throws a punch and kicks." --name kick \
+  --out character_kick.glb --quant q4
+```
+
+</details>
+
+<details>
 <summary><strong>Reproducing Training & Quantization Notes</strong></summary>
 
 ```bash
