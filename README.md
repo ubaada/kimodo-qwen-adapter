@@ -11,7 +11,7 @@ Drop-in replacement for NVIDIA Kimodo's heavy 8B Llama-3 text encoder, powered b
 - **No motion retraining:** works directly with frozen [`nvidia/Kimodo-SOMA-RP-v1.2`](https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2)
 - **Matches Llama-3-8B:** ties on `R@1` and `R@5` text-to-motion retrieval
 - **Weights on Hugging Face:** [`ubaada/kimodo-qwen3-0.6b-adapter`](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter)
-- **Animate your own 3D character:** describe a move, get back an animated `.glb` - see “Just tell me how to use it”
+- **Animate your own 3D character:** describe a move and the script adapts the animation to your character’s skeleton (retargeting), producing an animated `.glb` - see “Just tell me how to use it”
 - **Live 3D Demo (4×4 Precision Grid):** [`ubaada/kimodo-qwen-demo`](https://huggingface.co/spaces/ubaada/kimodo-qwen-demo)
 
 <details>
