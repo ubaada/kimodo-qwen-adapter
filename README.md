@@ -115,7 +115,6 @@ python train/evaluate.py --adapter-dir publish/hf --data-dir data --kimodo-repo 
 ```
 
 - **Quantization notes:** Running Kimodo in `bf16` is **2.5× faster** and half the VRAM of `fp32`. Avoid `bitsandbytes` `q8` (`LLM.int8()`) on Kimodo — per-step activation quantization compounds across 50 diffusion steps, whereas weight-only `q4` (NF4 + `bf16` compute) holds up cleanly down to **0.85 GB total VRAM** (~20× smaller than baseline).
-- **Local 3D viewer:** Open [`docs/index.html`](./docs/index.html) to view the original 5-prompt SOMA comparison offline.
 
 </details>
 
