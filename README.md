@@ -11,9 +11,10 @@ Drop-in replacement for NVIDIA Kimodo's heavy 8B Llama-3 text encoder, powered b
 - **Weights on Hugging Face:** [`ubaada/kimodo-qwen3-0.6b-adapter`](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter)
 - **Live 3D Demo (4×4 Precision Grid):** [`ubaada/kimodo-qwen-demo`](https://huggingface.co/spaces/ubaada/kimodo-qwen-demo)
 
-## Benchmark
+<details>
+<summary><strong>Benchmark</strong></summary>
 
-Evaluated on frozen `nvidia/Kimodo-SOMA-RP-v1.2` across 64 held-out prompts (18 official Kimodo demo prompts + 46 held-out HumanML3D descriptions) at **default precision** (`bf16` encoder + `fp32` Kimodo). See [Quantization Benchmarks](#quantization-benchmarks) below for `fp16` / `q8` / `q4` results down to **0.85 GB VRAM**.
+Evaluated on frozen `nvidia/Kimodo-SOMA-RP-v1.2` across 64 held-out prompts (18 official Kimodo demo prompts + 46 held-out HumanML3D descriptions) at **default precision** (`bf16` encoder + `fp32` Kimodo). See **Quantization Benchmarks** below for `fp16` / `q8` / `q4` results down to **0.85 GB VRAM**.
 
 | Metric | Llama-3-8B (Official) | **Qwen3-0.6B Adapter (Ours)** |
 | :--- | :---: | :---: |
@@ -36,7 +37,10 @@ Evaluated on frozen `nvidia/Kimodo-SOMA-RP-v1.2` across 64 held-out prompts (18 
 
 </details>
 
-## Quantization Benchmarks
+</details>
+
+<details>
+<summary><strong>Quantization Benchmarks</strong></summary>
 
 4×4 precision sweep (`bf16`, `fp16`, `q8`, `q4`) for both Qwen3-0.6B and Kimodo on 32 complex multi-phase prompts (10 s / 300 frames each):
 
@@ -44,7 +48,10 @@ Evaluated on frozen `nvidia/Kimodo-SOMA-RP-v1.2` across 64 held-out prompts (18 
 
 👉 **[Compare all 16 precision combos live in 3D on Hugging Face Spaces →](https://huggingface.co/spaces/ubaada/kimodo-qwen-demo)**
 
-## Quickstart
+</details>
+
+<details>
+<summary><strong>Quickstart</strong></summary>
 
 ```bash
 pip install -r requirements.txt
@@ -62,6 +69,8 @@ motion = model(
     num_frames=120,
 )
 ```
+
+</details>
 
 <details>
 <summary><strong>Reproducing Training & Quantization Notes</strong></summary>
@@ -85,6 +94,9 @@ python train/evaluate.py --adapter-dir publish/hf --data-dir data --kimodo-repo 
 
 </details>
 
-## License
+<details>
+<summary><strong>License</strong></summary>
 
 Apache-2.0
+
+</details>
