@@ -1,3 +1,5 @@
+https://github.com/user-attachments/assets/97990067-6da7-481e-897e-fa8086cb6150
+
 # Kimodo Qwen3-0.6B Text Encoder
 
 Drop-in replacement for NVIDIA Kimodo's heavy 8B Llama-3 text encoder, powered by **Qwen3-Embedding-0.6B**.
