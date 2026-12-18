@@ -38,7 +38,7 @@ Evaluated on frozen `nvidia/Kimodo-SOMA-RP-v1.2` across 64 held-out prompts (18 
 
 ## Quantization Benchmarks
 
-4×4 precision sweep (`bf16`, `fp16`, `q8`, `q4`) for both Qwen3-0.6B and Kimodo on 32 complex multi-phase prompts (5 s each):
+4×4 precision sweep (`bf16`, `fp16`, `q8`, `q4`) for both Qwen3-0.6B and Kimodo on 32 complex multi-phase prompts (10 s / 300 frames each):
 
 [![4×4 Quantization Grid](./assets/quant_grid.svg)](https://huggingface.co/spaces/ubaada/kimodo-qwen-demo)
 

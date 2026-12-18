@@ -24,44 +24,36 @@
   <rect x="0" y="0" width="920" height="455" rx="14" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="24" y="34" class="title">4×4 Quantization Grid — 32 Complex Multi-Phase Prompts (5 s, same seed)</text>
+  <text x="24" y="34" class="title">4×4 Quantization Grid — 32 Complex Multi-Phase Prompts (10 s / 300 frames, same seed)</text>
   <text x="24" y="53" class="sub">Cell shows TMR Text-to-Motion Sim · R@1 Retrieval · Total VRAM (Encoder + Kimodo)</text>
 
-  <!-- Table geometry:
-       Col 0 (row hdr): x=20..186 (w=166)
-       Cols 1..5: x=186 + i*143 (w=143 each) -> ends at 901
-       Header row: y=68..112 (h=44)
-       Data rows 0..4: y=112 + r*62 (h=62 each) -> ends at 422
-  -->
-
-  <!-- Header row background -->
+  <!-- Header row -->
   <rect x="20" y="68" width="880" height="44" rx="8" fill="#172236"/>
   <text x="103" y="94" class="th">Encoder \ Kimodo</text>
 
-  <text x="257" y="87" class="th">Kimodo fp32</text>
-  <text x="257" y="103" class="th-sub">1.18 GB · 40s</text>
+  <text x="255.5" y="87" class="th">Kimodo fp32</text>
+  <text x="255.5" y="103" class="th-sub">1.19 GB · 71.5s</text>
 
-  <text x="400" y="87" class="th" fill="#5eead4">Kimodo bf16</text>
-  <text x="400" y="103" class="th-sub">0.60 GB · 15.3s</text>
+  <text x="398.5" y="87" class="th" fill="#5eead4">Kimodo bf16</text>
+  <text x="398.5" y="103" class="th-sub">0.60 GB · 27.9s</text>
 
-  <text x="543" y="87" class="th">Kimodo fp16</text>
-  <text x="543" y="103" class="th-sub">0.60 GB · 15.5s</text>
+  <text x="541.5" y="87" class="th">Kimodo fp16</text>
+  <text x="541.5" y="103" class="th-sub">0.60 GB · 28.8s</text>
 
-  <text x="686" y="87" class="th" fill="#fca5a5">Kimodo q8 (INT8)</text>
-  <text x="686" y="103" class="th-sub">0.37 GB · 18.2s</text>
+  <text x="684.5" y="87" class="th" fill="#fca5a5">Kimodo q8 (INT8)</text>
+  <text x="684.5" y="103" class="th-sub">0.37 GB · 32.7s</text>
 
   <text x="829" y="87" class="th" fill="#d8b4fe">Kimodo q4 (NF4)</text>
-  <text x="829" y="103" class="th-sub">0.21 GB · 17.2s</text>
+  <text x="829" y="103" class="th-sub">0.21 GB · 31.5s</text>
 
-  <!-- Grid cell backgrounds -->
   <!-- Row 0: Llama-3-8B Baseline -->
   <rect x="20" y="116" width="162" height="58" rx="6" fill="#131e33" stroke="#1e293b"/>
   <text x="32" y="141" class="rh" fill="#93c5fd">Llama-3-8B</text>
   <text x="32" y="158" class="rh-sub">16.05 GB · Teacher</text>
 
   <rect x="186" y="116" width="139" height="58" rx="6" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="255.5" y="135" class="val" fill="#bfdbfe">0.7993</text>
-  <text x="255.5" y="150" class="meta" fill="#93c5fd">R@1 75.0% · 17.20G</text>
+  <text x="255.5" y="135" class="val" fill="#bfdbfe">0.7791</text>
+  <text x="255.5" y="150" class="meta" fill="#93c5fd">R@1 65.6% · 17.20G</text>
   <rect x="225.5" y="155" width="60" height="14" rx="7" fill="#3b82f6"/>
   <text x="255.5" y="165" class="badge-base-txt">Baseline</text>
 
@@ -75,26 +67,29 @@
   <text x="32" y="203" class="rh">Qwen bf16</text>
   <text x="32" y="220" class="rh-sub">1.26 GB · 1.9ms</text>
 
-  <rect x="186" y="178" width="139" height="58" rx="6" fill="#0f172a" stroke="#1e293b"/><text x="255.5" y="212" class="dash">—</text>
+  <!-- Default adapter precision: Qwen bf16 x Kimodo fp32 -->
+  <rect x="186" y="178" width="139" height="58" rx="6" fill="#131e33" stroke="#475569"/>
+  <text x="255.5" y="202" class="val">0.7690</text>
+  <text x="255.5" y="219" class="meta">R@1 56.2% · 2.45G</text>
 
-  <!-- Sweet: Qwen bf16 x Kimodo bf16 -->
-  <rect x="329" y="178" width="139" height="58" rx="6" fill="#0f2c2d" stroke="#2dd4bf" stroke-width="1.6"/>
-  <text x="398.5" y="197" class="val" fill="#5eead4">0.7899</text>
-  <text x="398.5" y="212" class="meta" fill="#99f6e4">R@1 78.1% · 1.86G</text>
-  <rect x="352.5" y="217" width="92" height="14" rx="7" fill="#2dd4bf"/>
-  <text x="398.5" y="227" class="badge-txt">Fast + Top R@1</text>
+  <rect x="329" y="178" width="139" height="58" rx="6" fill="#131e33" stroke="#1e293b"/>
+  <text x="398.5" y="202" class="val">0.7771</text>
+  <text x="398.5" y="219" class="meta">R@1 62.5% · 1.86G</text>
 
   <rect x="472" y="178" width="139" height="58" rx="6" fill="#131e33" stroke="#1e293b"/>
-  <text x="541.5" y="202" class="val">0.7885</text>
-  <text x="541.5" y="219" class="meta">R@1 81.2% · 1.86G</text>
+  <text x="541.5" y="202" class="val">0.7707</text>
+  <text x="541.5" y="219" class="meta">R@1 59.4% · 1.86G</text>
 
   <rect x="615" y="178" width="139" height="58" rx="6" fill="#2b1419" stroke="#7f1d1d"/>
-  <text x="684.5" y="202" class="val" fill="#fca5a5">0.7306</text>
-  <text x="684.5" y="219" class="meta" fill="#fda4af">R@1 46.9% · 1.63G</text>
+  <text x="684.5" y="202" class="val" fill="#fca5a5">0.7017</text>
+  <text x="684.5" y="219" class="meta" fill="#fda4af">R@1 50.0% · 1.63G</text>
 
-  <rect x="758" y="178" width="142" height="58" rx="6" fill="#131e33" stroke="#1e293b"/>
-  <text x="829" y="202" class="val">0.7694</text>
-  <text x="829" y="219" class="meta">R@1 68.8% · 1.47G</text>
+  <!-- Sweet: Qwen bf16 x Kimodo q4 -->
+  <rect x="758" y="178" width="142" height="58" rx="6" fill="#0f2c2d" stroke="#2dd4bf" stroke-width="1.6"/>
+  <text x="829" y="197" class="val" fill="#5eead4">0.7833</text>
+  <text x="829" y="212" class="meta" fill="#99f6e4">R@1 59.4% · 1.47G</text>
+  <rect x="786" y="217" width="86" height="14" rx="7" fill="#2dd4bf"/>
+  <text x="829" y="227" class="badge-txt">Top TMR Sim</text>
 
   <!-- Row 2: Qwen fp16 -->
   <rect x="20" y="240" width="162" height="58" rx="6" fill="#131e33" stroke="#1e293b"/>
@@ -104,20 +99,20 @@
   <rect x="186" y="240" width="139" height="58" rx="6" fill="#0f172a" stroke="#1e293b"/><text x="255.5" y="274" class="dash">—</text>
 
   <rect x="329" y="240" width="139" height="58" rx="6" fill="#131e33" stroke="#1e293b"/>
-  <text x="398.5" y="264" class="val">0.7904</text>
-  <text x="398.5" y="281" class="meta">R@1 75.0% · 1.86G</text>
+  <text x="398.5" y="264" class="val">0.7777</text>
+  <text x="398.5" y="281" class="meta">R@1 65.6% · 1.86G</text>
 
   <rect x="472" y="240" width="139" height="58" rx="6" fill="#131e33" stroke="#1e293b"/>
-  <text x="541.5" y="264" class="val">0.7881</text>
-  <text x="541.5" y="281" class="meta">R@1 75.0% · 1.86G</text>
+  <text x="541.5" y="264" class="val">0.7719</text>
+  <text x="541.5" y="281" class="meta">R@1 59.4% · 1.86G</text>
 
   <rect x="615" y="240" width="139" height="58" rx="6" fill="#2b1419" stroke="#7f1d1d"/>
-  <text x="684.5" y="264" class="val" fill="#fca5a5">0.7290</text>
-  <text x="684.5" y="281" class="meta" fill="#fda4af">R@1 43.8% · 1.63G</text>
+  <text x="684.5" y="264" class="val" fill="#fca5a5">0.7017</text>
+  <text x="684.5" y="281" class="meta" fill="#fda4af">R@1 50.0% · 1.63G</text>
 
   <rect x="758" y="240" width="142" height="58" rx="6" fill="#131e33" stroke="#1e293b"/>
-  <text x="829" y="264" class="val">0.7704</text>
-  <text x="829" y="281" class="meta">R@1 71.9% · 1.47G</text>
+  <text x="829" y="264" class="val">0.7812</text>
+  <text x="829" y="281" class="meta">R@1 56.2% · 1.47G</text>
 
   <!-- Row 3: Qwen q8 -->
   <rect x="20" y="302" width="162" height="58" rx="6" fill="#131e33" stroke="#1e293b"/>
@@ -128,25 +123,22 @@
 
   <!-- Sweet: Qwen q8 x Kimodo bf16 -->
   <rect x="329" y="302" width="139" height="58" rx="6" fill="#0f2c2d" stroke="#2dd4bf" stroke-width="1.6"/>
-  <text x="398.5" y="321" class="val" fill="#5eead4">0.7904</text>
-  <text x="398.5" y="336" class="meta" fill="#99f6e4">R@1 75.0% · 1.49G</text>
+  <text x="398.5" y="321" class="val" fill="#5eead4">0.7796</text>
+  <text x="398.5" y="336" class="meta" fill="#99f6e4">R@1 65.6% · 1.49G</text>
   <rect x="351.5" y="341" width="94" height="14" rx="7" fill="#2dd4bf"/>
-  <text x="398.5" y="351" class="badge-txt">Best Sweet Spot</text>
+  <text x="398.5" y="351" class="badge-txt">Matches Llama</text>
 
   <rect x="472" y="302" width="139" height="58" rx="6" fill="#131e33" stroke="#1e293b"/>
-  <text x="541.5" y="326" class="val">0.7885</text>
-  <text x="541.5" y="343" class="meta">R@1 75.0% · 1.49G</text>
+  <text x="541.5" y="326" class="val">0.7736</text>
+  <text x="541.5" y="343" class="meta">R@1 62.5% · 1.49G</text>
 
   <rect x="615" y="302" width="139" height="58" rx="6" fill="#2b1419" stroke="#7f1d1d"/>
-  <text x="684.5" y="326" class="val" fill="#fca5a5">0.7293</text>
-  <text x="684.5" y="343" class="meta" fill="#fda4af">R@1 46.9% · 1.26G</text>
+  <text x="684.5" y="326" class="val" fill="#fca5a5">0.7067</text>
+  <text x="684.5" y="343" class="meta" fill="#fda4af">R@1 50.0% · 1.26G</text>
 
-  <!-- Sweet: Qwen q8 x Kimodo q4 -->
-  <rect x="758" y="302" width="142" height="58" rx="6" fill="#0f2c2d" stroke="#2dd4bf" stroke-width="1.6"/>
-  <text x="829" y="321" class="val" fill="#5eead4">0.7684</text>
-  <text x="829" y="336" class="meta" fill="#99f6e4">R@1 68.8% · 1.10G</text>
-  <rect x="782" y="341" width="94" height="14" rx="7" fill="#2dd4bf"/>
-  <text x="829" y="351" class="badge-txt">1.1 GB Balanced</text>
+  <rect x="758" y="302" width="142" height="58" rx="6" fill="#131e33" stroke="#1e293b"/>
+  <text x="829" y="326" class="val">0.7828</text>
+  <text x="829" y="343" class="meta">R@1 62.5% · 1.10G</text>
 
   <!-- Row 4: Qwen q4 -->
   <rect x="20" y="364" width="162" height="58" rx="6" fill="#131e33" stroke="#1e293b"/>
@@ -156,29 +148,32 @@
   <rect x="186" y="364" width="139" height="58" rx="6" fill="#0f172a" stroke="#1e293b"/><text x="255.5" y="398" class="dash">—</text>
 
   <rect x="329" y="364" width="139" height="58" rx="6" fill="#131e33" stroke="#1e293b"/>
-  <text x="398.5" y="388" class="val">0.7583</text>
-  <text x="398.5" y="405" class="meta">R@1 65.6% · 1.25G</text>
+  <text x="398.5" y="388" class="val">0.7799</text>
+  <text x="398.5" y="405" class="meta">R@1 62.5% · 1.25G</text>
 
-  <rect x="472" y="364" width="139" height="58" rx="6" fill="#131e33" stroke="#1e293b"/>
-  <text x="541.5" y="388" class="val">0.7587</text>
-  <text x="541.5" y="405" class="meta">R@1 68.8% · 1.25G</text>
+  <!-- Sweet: Qwen q4 x Kimodo fp16 -->
+  <rect x="472" y="364" width="139" height="58" rx="6" fill="#0f2c2d" stroke="#2dd4bf" stroke-width="1.6"/>
+  <text x="541.5" y="383" class="val" fill="#5eead4">0.7825</text>
+  <text x="541.5" y="398" class="meta" fill="#99f6e4">R@1 68.8% · 1.25G</text>
+  <rect x="495.5" y="403" width="92" height="14" rx="7" fill="#2dd4bf"/>
+  <text x="541.5" y="413" class="badge-txt">Fast + Top R@1</text>
 
   <rect x="615" y="364" width="139" height="58" rx="6" fill="#2b1419" stroke="#7f1d1d"/>
-  <text x="684.5" y="388" class="val" fill="#fca5a5">0.7057</text>
-  <text x="684.5" y="405" class="meta" fill="#fda4af">R@1 50.0% · 1.02G</text>
+  <text x="684.5" y="388" class="val" fill="#fca5a5">0.6974</text>
+  <text x="684.5" y="405" class="meta" fill="#fda4af">R@1 46.9% · 1.02G</text>
 
   <!-- Sweet: Qwen q4 x Kimodo q4 -->
   <rect x="758" y="364" width="142" height="58" rx="6" fill="#0f2c2d" stroke="#2dd4bf" stroke-width="1.6"/>
-  <text x="829" y="383" class="val" fill="#5eead4">0.7501</text>
-  <text x="829" y="398" class="meta" fill="#99f6e4">R@1 65.6% · 0.85G</text>
-  <rect x="780" y="403" width="98" height="14" rx="7" fill="#2dd4bf"/>
-  <text x="829" y="413" class="badge-txt">0.85 GB Min VRAM</text>
+  <text x="829" y="383" class="val" fill="#5eead4">0.7796</text>
+  <text x="829" y="398" class="meta" fill="#99f6e4">R@1 68.8% · 0.85G</text>
+  <rect x="777" y="403" width="104" height="14" rx="7" fill="#2dd4bf"/>
+  <text x="829" y="413" class="badge-txt">0.85 GB Sweet Spot</text>
 
   <!-- Legend footer -->
   <circle cx="28" cy="440" r="4.5" fill="#3b82f6"/>
   <text x="38" y="444" class="foot">Baseline (17.2 GB)</text>
   <circle cx="164" cy="440" r="4.5" fill="#2dd4bf"/>
-  <text x="174" y="444" class="foot">Pareto Sweet Spots (0.85–1.86 GB)</text>
+  <text x="174" y="444" class="foot">Pareto Sweet Spots (0.85–1.49 GB)</text>
   <circle cx="390" cy="440" r="4.5" fill="#ef4444"/>
   <text x="400" y="444" class="foot">Kimodo q8 (LLM.int8() activation quant degrades diffusion)</text>
 </svg>
