@@ -11,7 +11,7 @@ Drop-in replacement for NVIDIA Kimodo's heavy 8B Llama-3 text encoder, powered b
 - **No motion retraining:** works directly with frozen [`nvidia/Kimodo-SOMA-RP-v1.2`](https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2)
 - **Matches Llama-3-8B:** ties on `R@1` and `R@5` text-to-motion retrieval
 - **Weights on Hugging Face:** [`ubaada/kimodo-qwen3-0.6b-adapter`](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter)
-- **Animate your own 3D character:** describe a move, get back an animated `.glb` — see “Just tell me how to use it”
+- **Animate your own 3D character:** describe a move, get back an animated `.glb` - see “Just tell me how to use it”
 - **Live 3D Demo (4×4 Precision Grid):** [`ubaada/kimodo-qwen-demo`](https://huggingface.co/spaces/ubaada/kimodo-qwen-demo)
 
 <details>
@@ -24,9 +24,9 @@ git clone https://github.com/ubaada/kimodo-qwen-adapter && cd kimodo-qwen-adapte
 pip install -r requirements.txt pygltflib bitsandbytes git+https://github.com/nv-tlabs/kimodo.git
 ```
 
-### Option 1 — Easy: animate your own 3D character
+### Option 1 - Easy: animate your own 3D character
 
-Got a 3D character file (`.glb`) with a skeleton? Describe a move in plain English and get back the same character doing it — ready to drop into a game engine, Blender, or a web page.
+Got a 3D character file (`.glb`) with a skeleton? Describe a move in plain English and get back the same character doing it - ready to drop into a game engine, Blender, or a web page.
 
 ```bash
 python kimodo_glb.py animate --glb my_character.glb \
@@ -35,7 +35,14 @@ python kimodo_glb.py animate --glb my_character.glb \
 
 Works with most humanoid characters, including ones made in common tools or auto-rigged by AI.
 
-### Option 2 — Python: get the raw motion data
+<details>
+<summary><strong>Using this with an AI agent to build a 3D world</strong></summary>
+
+Point your agent to [this repository](https://github.com/ubaada/kimodo-qwen-adapter). You'll need a 3D character model that is **rigged** - meaning it has a skeleton that can move the character. Your agent may be able to rig the model for you; otherwise, try a tool like SkinTokens or another auto-rigging tool. Agents may find rigging easier to handle than creating animations from scratch, though results will vary.
+
+</details>
+
+### Option 2 - Python: get the raw motion data
 
 For building your own pipeline. You get joint positions and rotations, with no 3D character attached.
 
@@ -54,12 +61,7 @@ motion = model(prompts=["A person runs forward and then jumps."], num_frames=120
 
 </details>
 
-<details>
-<summary><strong>Using this with an AI agent to build a 3D world</strong></summary>
 
-Point your agent to [this repository](https://github.com/ubaada/kimodo-qwen-adapter). You'll need a 3D character model that is **rigged** — meaning it has a skeleton that can move the character. Your agent may be able to rig the model for you; otherwise, try a tool like SkinTokens or another auto-rigging tool. Agents may find rigging easier to handle than creating animations from scratch, though results will vary.
-
-</details>
 
 <details>
 <summary><strong>Benchmark</strong></summary>
@@ -81,9 +83,9 @@ Evaluated on frozen `nvidia/Kimodo-SOMA-RP-v1.2` across 64 held-out prompts (18 
 - **Total VRAM (Encoder + Kimodo):** GPU memory used to hold both the text encoder and the frozen Kimodo motion model together.
 - **Download Size (Encoder):** Disk download required for the text encoder weights (`adapter.safetensors` + base `Qwen3-Embedding-0.6B` vs. Llama-3-8B).
 - **TMR Text-Motion Similarity:** Cosine similarity (0–1, higher is better) scored by NVIDIA's independent `TMR-SOMA-RP-v1` model measuring how well the generated 3D animation matches the text prompt.
-- **TMR R@1 / R@5 / R@10:** Retrieval accuracy across all 64 generated animations — given a text prompt, how often the matching animation ranks #1 (`R@1`), in the top 5 (`R@5`), or top 10 (`R@10`) out of 64.
+- **TMR R@1 / R@5 / R@10:** Retrieval accuracy across all 64 generated animations - given a text prompt, how often the matching animation ranks #1 (`R@1`), in the top 5 (`R@5`), or top 10 (`R@10`) out of 64.
 - **Median Retrieval Rank:** Median position of the true animation when ranked against all 64 prompts (`1.0` is the best possible score).
-- **Motion Similarity vs. Llama (MPJPE):** How closely Qwen's generated animation matches Llama's when given the exact same random seed — measured in TMR motion space (`0.9046`) and average 3D joint distance in meters (`MPJPE = 0.232 m`).
+- **Motion Similarity vs. Llama (MPJPE):** How closely Qwen's generated animation matches Llama's when given the exact same random seed - measured in TMR motion space (`0.9046`) and average 3D joint distance in meters (`MPJPE = 0.232 m`).
 
 </details>
 
@@ -115,9 +117,9 @@ python kimodo_glb.py generate --prompt "A person walks forward confidently." --o
 python kimodo_glb.py bake --glb my_character.glb --clip walk.npz --out my_character_walking.glb
 ```
 
-- `--anims-only` — save just the animation (a tiny ~50 KB file, no character model inside)
-- `--bone-map map.json` — if a character's skeleton isn't recognised automatically, say which bone is which
-- `--frames 300` — longer animation (30 frames = 1 second)
+- `--anims-only` - save just the animation (a tiny ~50 KB file, no character model inside)
+- `--bone-map map.json` - if a character's skeleton isn't recognised automatically, say which bone is which
+- `--frames 300` - longer animation (30 frames = 1 second)
 
 </details>
 
@@ -138,7 +140,7 @@ python train/train.py --data-dir data --out-dir publish/hf
 python train/evaluate.py --adapter-dir publish/hf --data-dir data --kimodo-repo /path/to/kimodo
 ```
 
-- **Quantization notes:** Running Kimodo in `bf16` is **2.5× faster** and half the VRAM of `fp32`. Avoid `bitsandbytes` `q8` (`LLM.int8()`) on Kimodo — per-step activation quantization compounds across 50 diffusion steps, whereas weight-only `q4` (NF4 + `bf16` compute) holds up cleanly down to **0.85 GB total VRAM** (~20× smaller than baseline).
+- **Quantization notes:** Running Kimodo in `bf16` is **2.5× faster** and half the VRAM of `fp32`. Avoid `bitsandbytes` `q8` (`LLM.int8()`) on Kimodo - per-step activation quantization compounds across 50 diffusion steps, whereas weight-only `q4` (NF4 + `bf16` compute) holds up cleanly down to **0.85 GB total VRAM** (~20× smaller than baseline).
 
 </details>
 
