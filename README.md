@@ -1,0 +1,65 @@
+# Kimodo Qwen3-0.6B Text Encoder
+
+Drop-in replacement for NVIDIA Kimodo's heavy 8B Llama-3 text encoder, powered by **Qwen3-Embedding-0.6B**.
+
+![Architecture](./assets/architecture.svg)
+
+- **~7× less VRAM:** cuts total GPU memory from **~17.2 GB to 2.43 GB**
+- **Small download:** single **67 MB** adapter file + 1.2 GB Qwen base (~1.27 GB total vs ~16.1 GB)
+- **No motion retraining:** works directly with frozen [`nvidia/Kimodo-SOMA-RP-v1.2`](https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2)
+- **Matches Llama-3-8B:** ties on `R@1` and `R@5` text-to-motion retrieval
+- **Weights on Hugging Face:** [`ubaada/kimodo-qwen3-0.6b-adapter`](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter)
+
+## Benchmark (`Kimodo-SOMA-RP-v1.2`, 64 held-out prompts)
+
+| Metric | Llama-3-8B (Official) | **Qwen3-0.6B Adapter (Ours)** |
+| :--- | :---: | :---: |
+| **Total VRAM (Encoder + Kimodo)** | ~17.2 GB | **2.43 GB** *(~7× smaller)* |
+| **Download Size (Encoder)** | ~16.1 GB | **~1.27 GB** *(67 MB adapter + 1.2 GB Qwen base)* |
+| **TMR Text-Motion Similarity** | 0.8329 | **0.8226** *(98.8%)* |
+| **TMR R@1 / R@5 / R@10** | 67.2% / 93.8% / 96.9% | **67.2% / 93.8% / 95.3%** |
+| **Median Retrieval Rank** | 1.0 | **1.0** |
+| **Motion Similarity vs. Llama** | 1.0000 | **0.9046** *(MPJPE `0.232 m`)* |
+
+## Quickstart
+
+```bash
+pip install -r requirements.txt
+```
+
+```python
+from kimodo.model.load_model import load_model
+from kimodo_qwen_encoder import QwenKimodoEncoder
+
+text_encoder = QwenKimodoEncoder.from_pretrained("ubaada/kimodo-qwen3-0.6b-adapter", device="cuda")
+model = load_model("Kimodo-SOMA-RP-v1.2", device="cuda", text_encoder=text_encoder)
+
+motion = model(
+    prompts=["A person runs forward and then leaps over an obstacle in front of them."],
+    num_frames=120,
+)
+```
+
+## Reproducing Training
+
+```bash
+# 1. Build 288k prompt corpus & extract Kimodo's frozen embed_text projections
+python train/prepare_data.py --out-dir data
+
+# 2. Precompute exact zero-padding Llama-3-8B LLM2Vec teacher embeddings
+python train/precompute_teacher.py --data-dir data --kimodo-repo /path/to/kimodo
+
+# 3. Train (MLP warmup -> LoRA r=32 + MLP co-training) & export single-file bf16 adapter
+python train/train.py --data-dir data --out-dir publish/hf
+
+# 4. Run 64-prompt Kimodo + TMR benchmark
+python train/evaluate.py --adapter-dir publish/hf --data-dir data --kimodo-repo /path/to/kimodo
+```
+
+## Interactive 3D Side-by-Side Viewer
+
+Open [`docs/index.html`](./docs/index.html) (or enable GitHub Pages on `docs/`) to compare Llama-3-8B vs. Qwen3-0.6B side-by-side on Kimodo's rigged SOMA mesh.
+
+## License
+
+Apache-2.0

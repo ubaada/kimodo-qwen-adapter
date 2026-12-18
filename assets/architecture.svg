@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img" aria-label="Replacing 8B Llama-3 with 0.6B Qwen3 + 35M Adapter for Kimodo">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2dd4bf"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="380" rx="14" fill="#0f172a"/>
+
+  <!-- ==================== TOP: BEFORE (~17.2 GB) ==================== -->
+  <text x="28" y="34" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#94a3b8">BEFORE</text>
+  <text x="792" y="34" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700" fill="#fb7185">~17.2 GB VRAM</text>
+
+  <!-- Input (no outline) -->
+  <text x="58" y="122" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#cbd5e1">Text</text>
+  <line x1="84" y1="117" x2="112" y2="117" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- HUGE Llama-3-8B block (visually massive to show 8B vs 282M!) -->
+  <rect x="118" y="50" width="380" height="134" rx="12" fill="#881337"/>
+  <text x="308" y="109" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" fill="#fff1f2">Llama-3-8B</text>
+  <text x="308" y="135" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" fill="#fecdd3">8B · 16.1 GB</text>
+
+  <!-- [1, 4096] -->
+  <line x1="498" y1="117" x2="564" y2="117" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="531" y="107" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#94a3b8">[1, 4096]</text>
+
+  <!-- Tiny Kimodo block (282M) -->
+  <rect x="570" y="90" width="124" height="54" rx="9" fill="#1e3a8a"/>
+  <text x="632" y="114" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#eff6ff">Kimodo</text>
+  <text x="632" y="131" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#bfdbfe">282M · 1.2 GB</text>
+
+  <!-- Output (no outline) -->
+  <line x1="694" y1="117" x2="722" y2="117" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="762" y="122" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#cbd5e1">3D Motion</text>
+
+  <!-- ==================== REPLACEMENT ARROW ==================== -->
+  <line x1="308" y1="196" x2="308" y2="250" stroke="#2dd4bf" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+  <text x="324" y="228" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#5eead4">Replace encoder (Kimodo frozen)</text>
+
+  <!-- ==================== AFTER (2.43 GB) ==================== -->
+  <text x="28" y="264" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#94a3b8">AFTER</text>
+  <text x="792" y="264" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700" fill="#2dd4bf">2.43 GB VRAM (~7× smaller)</text>
+
+  <!-- Input (no outline) -->
+  <text x="58" y="317" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#cbd5e1">Text</text>
+  <line x1="84" y1="312" x2="176" y2="312" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Small Qwen3-0.6B block (proportional to 0.6B!) -->
+  <rect x="182" y="280" width="152" height="64" rx="9" fill="#115e59"/>
+  <text x="258" y="308" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f0fdfa">Qwen3-0.6B</text>
+  <text x="258" y="327" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#99f6e4">0.6B · 1.2 GB</text>
+
+  <!-- [1, 1024] -->
+  <line x1="334" y1="312" x2="394" y2="312" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <text x="364" y="302" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" fill="#5eead4">[1, 1024]</text>
+
+  <!-- Tiny Adapter block (35M · 67 MB) -->
+  <rect x="400" y="290" width="98" height="44" rx="8" fill="#0369a1"/>
+  <text x="449" y="309" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#f0f9ff">Adapter</text>
+  <text x="449" y="324" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" fill="#bae6fd">35M · 67 MB</text>
+
+  <!-- [1, 4096] -->
+  <line x1="498" y1="312" x2="564" y2="312" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <text x="531" y="302" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#5eead4">[1, 4096]</text>
+
+  <!-- Same Tiny Kimodo block (282M) -->
+  <rect x="570" y="285" width="124" height="54" rx="9" fill="#1e3a8a"/>
+  <text x="632" y="309" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#eff6ff">Kimodo</text>
+  <text x="632" y="326" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#bfdbfe">282M · 1.2 GB</text>
+
+  <!-- Output (no outline) -->
+  <line x1="694" y1="312" x2="722" y2="312" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="762" y="317" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#cbd5e1">3D Motion</text>
+</svg>
