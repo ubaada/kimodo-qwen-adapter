@@ -53,16 +53,39 @@ Evaluated on frozen `nvidia/Kimodo-SOMA-RP-v1.2` across 64 held-out prompts (18 
 <details>
 <summary><strong>Quickstart</strong></summary>
 
+### Option 1 — `bf16` (~1.86 GB VRAM, no `bitsandbytes` needed)
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ```python
 from kimodo.model.load_model import load_model
-from kimodo_qwen_encoder import QwenKimodoEncoder
+from kimodo_qwen_encoder import QwenKimodoEncoder, quantize_kimodo
 
 text_encoder = QwenKimodoEncoder.from_pretrained("ubaada/kimodo-qwen3-0.6b-adapter", device="cuda")
 model = load_model("Kimodo-SOMA-RP-v1.2", device="cuda", text_encoder=text_encoder)
+model = quantize_kimodo(model, "bf16")  # 2.5x faster & half the VRAM of fp32 (optional)
+
+motion = model(
+    prompts=["A person runs forward and then leaps over an obstacle in front of them."],
+    num_frames=120,
+)
+```
+
+### Option 2 — `q4` (~0.85 GB VRAM, requires `bitsandbytes` — shown in preview video)
+
+```bash
+pip install -r requirements.txt bitsandbytes
+```
+
+```python
+from kimodo.model.load_model import load_model
+from kimodo_qwen_encoder import QwenKimodoEncoder, quantize_kimodo
+
+text_encoder = QwenKimodoEncoder.from_pretrained("ubaada/kimodo-qwen3-0.6b-adapter", device="cuda", quant="q4")
+model = load_model("Kimodo-SOMA-RP-v1.2", device="cuda", text_encoder=text_encoder)
+model = quantize_kimodo(model, "q4")
 
 motion = model(
     prompts=["A person runs forward and then leaps over an obstacle in front of them."],
