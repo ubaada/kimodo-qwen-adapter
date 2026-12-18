@@ -9,6 +9,7 @@ Drop-in replacement for NVIDIA Kimodo's heavy 8B Llama-3 text encoder, powered b
 - **No motion retraining:** works directly with frozen [`nvidia/Kimodo-SOMA-RP-v1.2`](https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2)
 - **Matches Llama-3-8B:** ties on `R@1` and `R@5` text-to-motion retrieval
 - **Weights on Hugging Face:** [`ubaada/kimodo-qwen3-0.6b-adapter`](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter)
+- **Live 3D Demo (4×4 Precision Grid):** [`ubaada/kimodo-qwen-demo`](https://huggingface.co/spaces/ubaada/kimodo-qwen-demo)
 
 ## Benchmark (`Kimodo-SOMA-RP-v1.2`, 64 held-out prompts)
 
@@ -20,6 +21,20 @@ Drop-in replacement for NVIDIA Kimodo's heavy 8B Llama-3 text encoder, powered b
 | **TMR R@1 / R@5 / R@10** | 67.2% / 93.8% / 96.9% | **67.2% / 93.8% / 95.3%** |
 | **Median Retrieval Rank** | 1.0 | **1.0** |
 | **Motion Similarity vs. Llama** | 1.0000 | **0.9046** *(MPJPE `0.232 m`)* |
+
+## Quantization Grid (32 Complex Multi-Phase Prompts, 5 s)
+
+Baseline **Llama-3-8B + Kimodo fp32**: `17.20 GB` VRAM · `0.7993` TMR Sim · `75.0%` R@1.  
+👉 **[Compare all 16 precision combos live in 3D on Hugging Face Spaces →](https://huggingface.co/spaces/ubaada/kimodo-qwen-demo)**
+
+| Qwen \ Kimodo | Kimodo `bf16`<br>`0.60 GB · 15.3s` | Kimodo `fp16`<br>`0.60 GB · 15.5s` | Kimodo `q8` (INT8)<br>`0.37 GB · 18.2s` | Kimodo `q4` (NF4)<br>`0.21 GB · 17.2s` |
+| :--- | :---: | :---: | :---: | :---: |
+| **Qwen `bf16`**<br>`1.26 GB` | **0.7899** ⭐ *Fast + Top R@1*<br>R@1 78.1% · 1.86 GB | 0.7885<br>R@1 81.2% · 1.86 GB | 0.7306<br>R@1 46.9% · 1.63 GB | 0.7694<br>R@1 68.8% · 1.47 GB |
+| **Qwen `fp16`**<br>`1.26 GB` | 0.7904<br>R@1 75.0% · 1.86 GB | 0.7881<br>R@1 75.0% · 1.86 GB | 0.7290<br>R@1 43.8% · 1.63 GB | 0.7704<br>R@1 71.9% · 1.47 GB |
+| **Qwen `q8`**<br>`0.89 GB` | **0.7904** ⭐ *Best Sweet Spot*<br>R@1 75.0% · 1.49 GB | 0.7885<br>R@1 75.0% · 1.49 GB | 0.7293<br>R@1 46.9% · 1.26 GB | **0.7684** ⭐ *1.1 GB Balanced*<br>R@1 68.8% · 1.10 GB |
+| **Qwen `q4`**<br>`0.65 GB` | 0.7583<br>R@1 65.6% · 1.25 GB | 0.7587<br>R@1 68.8% · 1.25 GB | 0.7057<br>R@1 50.0% · 1.02 GB | **0.7501** ⭐ *0.85 GB Min VRAM*<br>R@1 65.6% · 0.85 GB |
+
+> **Notes:** Running Kimodo in `bf16` is **2.5× faster** and half the VRAM of `fp32`. Avoid `bitsandbytes` `q8` (`LLM.int8()`) on Kimodo — per-step activation quantization compounds across 50 diffusion steps, whereas weight-only `q4` (NF4 + `bf16` compute) holds up cleanly down to **0.85 GB total VRAM** (~20× smaller than baseline).
 
 ## Quickstart
 
