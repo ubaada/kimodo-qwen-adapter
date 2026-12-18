@@ -11,7 +11,9 @@ Drop-in replacement for NVIDIA Kimodo's heavy 8B Llama-3 text encoder, powered b
 - **Weights on Hugging Face:** [`ubaada/kimodo-qwen3-0.6b-adapter`](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter)
 - **Live 3D Demo (4×4 Precision Grid):** [`ubaada/kimodo-qwen-demo`](https://huggingface.co/spaces/ubaada/kimodo-qwen-demo)
 
-## Benchmark (`Kimodo-SOMA-RP-v1.2`, 64 held-out prompts)
+## Benchmark
+
+Evaluated on frozen `nvidia/Kimodo-SOMA-RP-v1.2` across 64 held-out prompts (18 official Kimodo demo prompts + 46 held-out HumanML3D descriptions) at **default precision** (`bf16` encoder + `fp32` Kimodo). See [Quantization Benchmarks](#quantization-benchmarks) below for `fp16` / `q8` / `q4` results down to **0.85 GB VRAM**.
 
 | Metric | Llama-3-8B (Official) | **Qwen3-0.6B Adapter (Ours)** |
 | :--- | :---: | :---: |
@@ -22,7 +24,21 @@ Drop-in replacement for NVIDIA Kimodo's heavy 8B Llama-3 text encoder, powered b
 | **Median Retrieval Rank** | 1.0 | **1.0** |
 | **Motion Similarity vs. Llama** | 1.0000 | **0.9046** *(MPJPE `0.232 m`)* |
 
-## Quantization Grid (32 Complex Multi-Phase Prompts, 5 s)
+<details>
+<summary><strong>What do these metrics mean?</strong></summary>
+
+- **Total VRAM (Encoder + Kimodo):** GPU memory used to hold both the text encoder and the frozen Kimodo motion model together.
+- **Download Size (Encoder):** Disk download required for the text encoder weights (`adapter.safetensors` + base `Qwen3-Embedding-0.6B` vs. Llama-3-8B).
+- **TMR Text-Motion Similarity:** Cosine similarity (0–1, higher is better) scored by NVIDIA's independent `TMR-SOMA-RP-v1` model measuring how well the generated 3D animation matches the text prompt.
+- **TMR R@1 / R@5 / R@10:** Retrieval accuracy across all 64 generated animations — given a text prompt, how often the matching animation ranks #1 (`R@1`), in the top 5 (`R@5`), or top 10 (`R@10`) out of 64.
+- **Median Retrieval Rank:** Median position of the true animation when ranked against all 64 prompts (`1.0` is the best possible score).
+- **Motion Similarity vs. Llama (MPJPE):** How closely Qwen's generated animation matches Llama's when given the exact same random seed — measured in TMR motion space (`0.9046`) and average 3D joint distance in meters (`MPJPE = 0.232 m`).
+
+</details>
+
+## Quantization Benchmarks
+
+4×4 precision sweep (`bf16`, `fp16`, `q8`, `q4`) for both Qwen3-0.6B and Kimodo on 32 complex multi-phase prompts (5 s each):
 
 [![4×4 Quantization Grid](./assets/quant_grid.svg)](https://huggingface.co/spaces/ubaada/kimodo-qwen-demo)
 
