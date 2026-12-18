@@ -11,8 +11,55 @@ Drop-in replacement for NVIDIA Kimodo's heavy 8B Llama-3 text encoder, powered b
 - **No motion retraining:** works directly with frozen [`nvidia/Kimodo-SOMA-RP-v1.2`](https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2)
 - **Matches Llama-3-8B:** ties on `R@1` and `R@5` text-to-motion retrieval
 - **Weights on Hugging Face:** [`ubaada/kimodo-qwen3-0.6b-adapter`](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter)
-- **Animate your own 3D character:** describe a move, get back an animated `.glb` — see Quickstart
+- **Animate your own 3D character:** describe a move, get back an animated `.glb` — see “Just tell me how to use it”
 - **Live 3D Demo (4×4 Precision Grid):** [`ubaada/kimodo-qwen-demo`](https://huggingface.co/spaces/ubaada/kimodo-qwen-demo)
+
+<details>
+<summary><strong>Just tell me how to use it</strong></summary>
+
+### Setup
+
+```bash
+git clone https://github.com/ubaada/kimodo-qwen-adapter && cd kimodo-qwen-adapter
+pip install -r requirements.txt pygltflib bitsandbytes git+https://github.com/nv-tlabs/kimodo.git
+```
+
+### Option 1 — Easy: animate your own 3D character
+
+Got a 3D character file (`.glb`) with a skeleton? Describe a move in plain English and get back the same character doing it — ready to drop into a game engine, Blender, or a web page.
+
+```bash
+python kimodo_glb.py animate --glb my_character.glb \
+  --prompt "A person waves hello." --out waving.glb --quant q4
+```
+
+Works with most humanoid characters, including ones made in common tools or auto-rigged by AI.
+
+### Option 2 — Python: get the raw motion data
+
+For building your own pipeline. You get joint positions and rotations, with no 3D character attached.
+
+```python
+from kimodo.model.load_model import load_model
+from kimodo_qwen_encoder import QwenKimodoEncoder, quantize_kimodo
+
+text_encoder = QwenKimodoEncoder.from_pretrained("ubaada/kimodo-qwen3-0.6b-adapter", device="cuda")
+model = load_model("Kimodo-SOMA-RP-v1.2", device="cuda", text_encoder=text_encoder)
+model = quantize_kimodo(model, "bf16")
+
+motion = model(prompts=["A person runs forward and then jumps."], num_frames=120)
+```
+
+> **Low on GPU memory?** `--quant q4` (or `quant="q4"` + `quantize_kimodo(model, "q4")`) runs in under 1 GB of VRAM with almost no quality loss.
+
+</details>
+
+<details>
+<summary><strong>Using this with an AI agent to build a 3D world</strong></summary>
+
+Point your agent to [this repository](https://github.com/ubaada/kimodo-qwen-adapter). You'll need a 3D character model that is **rigged** — meaning it has a skeleton that can move the character. Your agent may be able to rig the model for you; otherwise, try a tool like SkinTokens or another auto-rigging tool. Agents may find rigging easier to handle than creating animations from scratch, though results will vary.
+
+</details>
 
 <details>
 <summary><strong>Benchmark</strong></summary>
@@ -53,45 +100,7 @@ Evaluated on frozen `nvidia/Kimodo-SOMA-RP-v1.2` across 64 held-out prompts (18 
 
 </details>
 
-<details>
-<summary><strong>Quickstart</strong></summary>
 
-### Setup
-
-```bash
-git clone https://github.com/ubaada/kimodo-qwen-adapter && cd kimodo-qwen-adapter
-pip install -r requirements.txt pygltflib bitsandbytes git+https://github.com/nv-tlabs/kimodo.git
-```
-
-### Option 1 — Easy: animate your own 3D character
-
-Got a 3D character file (`.glb`) with a skeleton? Describe a move in plain English and get back the same character doing it — ready to drop into a game engine, Blender, or a web page.
-
-```bash
-python kimodo_glb.py animate --glb my_character.glb \
-  --prompt "A person waves hello." --out waving.glb --quant q4
-```
-
-Works with most humanoid characters, including ones made in common tools or auto-rigged by AI.
-
-### Option 2 — Python: get the raw motion data
-
-For building your own pipeline. You get joint positions and rotations, with no 3D character attached.
-
-```python
-from kimodo.model.load_model import load_model
-from kimodo_qwen_encoder import QwenKimodoEncoder, quantize_kimodo
-
-text_encoder = QwenKimodoEncoder.from_pretrained("ubaada/kimodo-qwen3-0.6b-adapter", device="cuda")
-model = load_model("Kimodo-SOMA-RP-v1.2", device="cuda", text_encoder=text_encoder)
-model = quantize_kimodo(model, "bf16")
-
-motion = model(prompts=["A person runs forward and then jumps."], num_frames=120)
-```
-
-> **Low on GPU memory?** `--quant q4` (or `quant="q4"` + `quantize_kimodo(model, "q4")`) runs in under 1 GB of VRAM with almost no quality loss.
-
-</details>
 
 <details>
 <summary><strong>More script options</strong></summary>
