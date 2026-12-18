@@ -11,6 +11,7 @@ Drop-in replacement for NVIDIA Kimodo's heavy 8B Llama-3 text encoder, powered b
 - **No motion retraining:** works directly with frozen [`nvidia/Kimodo-SOMA-RP-v1.2`](https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2)
 - **Matches Llama-3-8B:** ties on `R@1` and `R@5` text-to-motion retrieval
 - **Weights on Hugging Face:** [`ubaada/kimodo-qwen3-0.6b-adapter`](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter)
+- **Animate your own 3D character:** describe a move, get back an animated `.glb` — see Quickstart
 - **Live 3D Demo (4×4 Precision Grid):** [`ubaada/kimodo-qwen-demo`](https://huggingface.co/spaces/ubaada/kimodo-qwen-demo)
 
 <details>
@@ -55,11 +56,27 @@ Evaluated on frozen `nvidia/Kimodo-SOMA-RP-v1.2` across 64 held-out prompts (18 
 <details>
 <summary><strong>Quickstart</strong></summary>
 
-### Option 1 — `bf16` (~1.86 GB VRAM, no `bitsandbytes` needed)
+### Setup
 
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/ubaada/kimodo-qwen-adapter && cd kimodo-qwen-adapter
+pip install -r requirements.txt pygltflib bitsandbytes git+https://github.com/nv-tlabs/kimodo.git
 ```
+
+### Option 1 — Easy: animate your own 3D character
+
+Got a 3D character file (`.glb`) with a skeleton? Describe a move in plain English and get back the same character doing it — ready to drop into a game engine, Blender, or a web page.
+
+```bash
+python kimodo_glb.py animate --glb my_character.glb \
+  --prompt "A person waves hello." --out waving.glb --quant q4
+```
+
+Works with most humanoid characters, including ones made in common tools or auto-rigged by AI.
+
+### Option 2 — Python: get the raw motion data
+
+For building your own pipeline. You get joint positions and rotations, with no 3D character attached.
 
 ```python
 from kimodo.model.load_model import load_model
@@ -67,59 +84,31 @@ from kimodo_qwen_encoder import QwenKimodoEncoder, quantize_kimodo
 
 text_encoder = QwenKimodoEncoder.from_pretrained("ubaada/kimodo-qwen3-0.6b-adapter", device="cuda")
 model = load_model("Kimodo-SOMA-RP-v1.2", device="cuda", text_encoder=text_encoder)
-model = quantize_kimodo(model, "bf16")  # 2.5x faster & half the VRAM of fp32 (optional)
+model = quantize_kimodo(model, "bf16")
 
-motion = model(
-    prompts=["A person runs forward and then leaps over an obstacle in front of them."],
-    num_frames=120,
-)
+motion = model(prompts=["A person runs forward and then jumps."], num_frames=120)
 ```
 
-### Option 2 — `q4` (~0.85 GB VRAM, requires `bitsandbytes` — shown in preview video)
-
-```bash
-pip install -r requirements.txt bitsandbytes
-```
-
-```python
-from kimodo.model.load_model import load_model
-from kimodo_qwen_encoder import QwenKimodoEncoder, quantize_kimodo
-
-text_encoder = QwenKimodoEncoder.from_pretrained("ubaada/kimodo-qwen3-0.6b-adapter", device="cuda", quant="q4")
-model = load_model("Kimodo-SOMA-RP-v1.2", device="cuda", text_encoder=text_encoder)
-model = quantize_kimodo(model, "q4")
-
-motion = model(
-    prompts=["A person runs forward and then leaps over an obstacle in front of them."],
-    num_frames=120,
-)
-```
+> **Low on GPU memory?** `--quant q4` (or `quant="q4"` + `quantize_kimodo(model, "q4")`) runs in under 1 GB of VRAM with almost no quality loss.
 
 </details>
 
 <details>
-<summary><strong>Animate Any Rigged <code>.glb</code> (CLI)</strong></summary>
+<summary><strong>More script options</strong></summary>
 
-`kimodo_glb.py` generates reusable master SOMA77 `.npz` clips and retargets/bakes them into any rigged humanoid `.glb` (Mixamo, ReadyPlayerMe, VRM, Unreal, SOMA77, or unnamed skeletons via automatic 3D topology detection):
+Make a move once, then reuse it on as many characters as you like (the second step is instant and doesn't need a GPU):
 
 ```bash
-pip install pygltflib
+# 1. Turn a prompt into a reusable motion file
+python kimodo_glb.py generate --prompt "A person walks forward confidently." --out walk.npz --quant q4
 
-# 1. Generate reusable master clip(s) once on GPU
-python kimodo_glb.py generate \
-  --prompt "A person walks forward confidently." --out clips/walk.npz \
-  --quant q4 --frames 150
-
-# 2. Bake into any rigged .glb on CPU (<1s, keeps all meshes/materials/extra bones intact)
-python kimodo_glb.py bake \
-  --glb character.glb --clip clips/walk.npz --out character_walk.glb
-# Optional: --anims-only (tiny ~50 KB animation-only .glb) or --bone-map map.json
-
-# Or one-shot generate + bake:
-python kimodo_glb.py animate \
-  --glb character.glb --prompt "A martial artist throws a punch and kicks." --name kick \
-  --out character_kick.glb --quant q4
+# 2. Put that motion on any character (pass --clip several times to add several moves)
+python kimodo_glb.py bake --glb my_character.glb --clip walk.npz --out my_character_walking.glb
 ```
+
+- `--anims-only` — save just the animation (a tiny ~50 KB file, no character model inside)
+- `--bone-map map.json` — if a character's skeleton isn't recognised automatically, say which bone is which
+- `--frames 300` — longer animation (30 frames = 1 second)
 
 </details>
 
